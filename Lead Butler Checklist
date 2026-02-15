@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lead Butler Checklist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #1a1a1a;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .header .time {
+            font-size: 16px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+            height: 6px;
+            margin-top: 20px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #48bb78;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .content {
+            padding: 25px 20px 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: #718096;
+            font-style: italic;
+            margin-bottom: 12px;
+            padding-left: 36px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            margin-bottom: 8px;
+            background: #f7fafc;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+            user-select: none;
+        }
+
+        .checkbox-item:active {
+            transform: scale(0.98);
+        }
+
+        .checkbox-item.checked {
+            background: #f0fff4;
+            border-color: #48bb78;
+        }
+
+        .checkbox-wrapper {
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: #48bb78;
+        }
+
+        .checkbox-label {
+            flex: 1;
+            font-size: 15px;
+            line-height: 1.5;
+            color: #2d3748;
+        }
+
+        .checkbox-item.checked .checkbox-label {
+            color: #1a202c;
+            font-weight: 500;
+        }
+
+        .notes-section {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .notes-header {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 12px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            resize: vertical;
+            transition: border-color 0.2s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #2d3748;
+            border: 2px solid #e2e8f0;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 4px;
+        }
+
+        .completion-message {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .completion-message.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .timestamp {
+            text-align: center;
+            color: #718096;
+            font-size: 13px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .check-round {
+            margin-bottom: 35px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #e2e8f0;
+        }
+
+        .check-round:last-of-type {
+            border-bottom: none;
+        }
+
+        .check-round-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px 20px;
+            margin: -25px -20px 25px -20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .check-round-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .check-round-time {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .round-stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            background: #f7fafc;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .round-stat {
+            text-align: center;
+        }
+
+        .round-stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .round-stat-label {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lead Butler Checklist</h1>
+            <div class="time">12:00 PM - 8:30 PM Shift</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value" id="checkedCount">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="totalCount">0</div>
+                    <div class="stat-label">Total Tasks</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="percentComplete">0%</div>
+                    <div class="stat-label">Progress</div>
+                </div>
+            </div>
+
+            <div class="completion-message" id="completionMessage">
+                ✓ All tasks completed! Great job!
+            </div>
+
+            <!-- MIDDAY CHECK ROUND -->
+            <div class="check-round">
+                <div class="check-round-header">
+                    <div class="check-round-title">Midday Check</div>
+                    <div class="check-round-time">1:30 PM - 2:00 PM</div>
+                </div>
+
+                <div class="round-stats">
+                    <div class="round-stat">
+                        <div class="round-stat-value" id="middayChecked">0</div>
+                        <div class="round-stat-label">Done</div>
+                    </div>
+                    <div class="round-stat">
+                        <div class="round-stat-value" id="middayTotal">0</div>
+                        <div class="round-stat-label">Total</div>
+                    </div>
+                    <div class="round-stat">
+                        <div class="round-stat-value" id="middayPercent">0%</div>
+                        <div class="round-stat-label">Complete</div>
+                    </div>
+                </div>
+
+                <!-- Section 1: Coffee Cart -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-number">1</span>
+                        <span>Coffee Cart</span>
+                    </div>
+                    <div class="section-subtitle">Should be put away by 5:00 PM</div>
+                    
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Cart is fully cleaned</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Cart is fully stocked for afternoon/evening</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Cart is in good working order</div>
+                    </div>
+                </div>
+
+                <!-- Section 2: 8th Floor Pantry -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-number">2</span>
+                        <span>8th Floor Pantry</span>
+                    </div>
+                    
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Cutting board wiped down</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Slicer washed</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Check cucumber inventory (alert if less than 5)</div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Gym Towels -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-number">3</span>
+                        <span>Gym Towels (Both Towers)</span>
+                    </div>
+                    <div class="section-subtitle">2 types required for each tower</div>
+                    
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Hand towels - rolled and prepped</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Bath towels - folded and prepped</div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Gym Organization -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-number">4</span>
+                        <span>Gym Organization (Both Towers)</span>
+                    </div>
+                    
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">No weights on the floor</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Weights properly organized and racked</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Yoga mats properly arranged</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Peloton machines tested and working</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Overall gym appearance is excellent</div>
+                    </div>
+                </div>
+
+                <!-- Section 5: Amenity Spaces -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-number">5</span>
+                        <span>Amenity Spaces Walk-Through</span>
+                    </div>
+                    <div class="section-subtitle">Complete 1-2 rounds through all spaces</div>
+                    
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">All amenity spaces inspected</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Furniture properly arranged</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">No trash or debris visible</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">General cleanliness and presentation excellent</div>
+                    </div>
+                </div>
+
+                <!-- Section 6: AM Butler Handoff -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-number">6</span>
+                        <span>AM Butler Handoff</span>
+                    </div>
+                    <div class="section-subtitle">Communicate needs before 3:00 PM shift change</div>
+                    
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Outstanding tasks communicated to AM Butler</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">AM Butler has time to complete before 3:00 PM</div>
+                    </div>
+                </div>
+
+                <!-- Midday Notes -->
+                <div class="notes-section">
+                    <div class="notes-header">Midday Notes</div>
+                    <textarea id="middayNotes" placeholder="Issues found during midday check, tasks for AM Butler..."></textarea>
+                </div>
+            </div>
+
+            <!-- EVENING CHECK ROUND -->
+            <div class="check-round">
+                <div class="check-round-header">
+                    <div class="check-round-title">Evening Check</div>
+                    <div class="check-round-time">7:30 PM - 8:30 PM</div>
+                </div>
+
+                <div class="round-stats">
+                    <div class="round-stat">
+                        <div class="round-stat-value" id="eveningChecked">0</div>
+                        <div class="round-stat-label">Done</div>
+                    </div>
+                    <div class="round-stat">
+                        <div class="round-stat-value" id="eveningTotal">0</div>
+                        <div class="round-stat-label">Total</div>
+                    </div>
+                    <div class="round-stat">
+                        <div class="round-stat-value" id="eveningPercent">0%</div>
+                        <div class="round-stat-label">Complete</div>
+                    </div>
+                </div>
+
+                <!-- Section 1: Coffee Cart -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-number">1</span>
+                        <span>Coffee Cart</span>
+                    </div>
+                    <div class="section-subtitle">Should be put away by 5:00 PM</div>
+                    
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Cart is fully cleaned</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Cart is fully stocked for tomorrow</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Cart is properly stored</div>
+                    </div>
+                </div>
+
+                <!-- Section 2: 8th Floor Pantry -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-number">2</span>
+                        <span>8th Floor Pantry</span>
+                    </div>
+                    
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Cutting board wiped down</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Slicer washed</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Check cucumber inventory (alert if less than 5)</div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Gym Towels -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-number">3</span>
+                        <span>Gym Towels (Both Towers)</span>
+                    </div>
+                    <div class="section-subtitle">2 types required for each tower</div>
+                    
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Hand towels - rolled and prepped</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Bath towels - folded and prepped</div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Gym Organization -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-number">4</span>
+                        <span>Gym Organization (Both Towers)</span>
+                    </div>
+                    
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">No weights on the floor</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Weights properly organized and racked</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Yoga mats properly arranged</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Peloton machines tested and working</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Overall gym appearance is excellent</div>
+                    </div>
+                </div>
+
+                <!-- Section 5: Water Stations -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-number">5</span>
+                        <span>Water Stations</span>
+                    </div>
+                    
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">All stations still set up and ice is present</div>
+                    </div>
+                </div>
+
+                <!-- Section 6: Amenity Spaces -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-number">6</span>
+                        <span>Amenity Spaces Walk-Through</span>
+                    </div>
+                    <div class="section-subtitle">Complete 1-2 rounds through all spaces</div>
+                    
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">All amenity spaces inspected</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Furniture properly arranged</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">No trash or debris visible</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">General cleanliness and presentation excellent</div>
+                    </div>
+                </div>
+
+                <!-- Section 7: PM Butler Handoff -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-number">7</span>
+                        <span>PM Butler Handoff</span>
+                    </div>
+                    <div class="section-subtitle">Communicate any outstanding items</div>
+                    
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">Any issues or concerns noted and communicated</div>
+                    </div>
+
+                    <div class="checkbox-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="checkbox-label">PM Butler verbally briefed on priorities</div>
+                    </div>
+                </div>
+
+                <!-- Evening Notes -->
+                <div class="notes-section">
+                    <div class="notes-header">Evening Notes / Outstanding Items for PM Butler</div>
+                    <textarea id="eveningNotes" placeholder="Add any notes, issues, or tasks for the PM Butler..."></textarea>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="actions">
+                <button class="btn btn-secondary" onclick="resetChecklist()">
+                    Reset All
+                </button>
+                <button class="btn btn-primary" onclick="sendReport()">
+                    Send Report
+                </button>
+            </div>
+
+            <div class="timestamp" id="timestamp"></div>
+        </div>
+    </div>
+
+    <script>
+        // Update timestamp
+        function updateTimestamp() {
+            const now = new Date();
+            const options = { 
+                month: 'short', 
+                day: 'numeric', 
+                year: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit'
+            };
+            document.getElementById('timestamp').textContent = 
+                'Checklist opened: ' + now.toLocaleDateString('en-US', options);
+        }
+        updateTimestamp();
+
+        // Get checkboxes by round
+        function getMiddayCheckboxes() {
+            const rounds = document.querySelectorAll('.check-round');
+            return rounds[0].querySelectorAll('.checkbox-item input[type="checkbox"]');
+        }
+
+        function getEveningCheckboxes() {
+            const rounds = document.querySelectorAll('.check-round');
+            return rounds[1].querySelectorAll('.checkbox-item input[type="checkbox"]');
+        }
+
+        // Toggle checkbox
+        function toggleCheck(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                element.classList.add('checked');
+            } else {
+                element.classList.remove('checked');
+            }
+            
+            updateProgress();
+        }
+
+        // Update progress for both rounds
+        function updateProgress() {
+            // Midday round
+            const middayCheckboxes = getMiddayCheckboxes();
+            const middayTotal = middayCheckboxes.length;
+            const middayChecked = Array.from(middayCheckboxes).filter(cb => cb.checked).length;
+            const middayPercent = Math.round((middayChecked / middayTotal) * 100);
+
+            document.getElementById('middayChecked').textContent = middayChecked;
+            document.getElementById('middayTotal').textContent = middayTotal;
+            document.getElementById('middayPercent').textContent = middayPercent + '%';
+
+            // Evening round
+            const eveningCheckboxes = getEveningCheckboxes();
+            const eveningTotal = eveningCheckboxes.length;
+            const eveningChecked = Array.from(eveningCheckboxes).filter(cb => cb.checked).length;
+            const eveningPercent = Math.round((eveningChecked / eveningTotal) * 100);
+
+            document.getElementById('eveningChecked').textContent = eveningChecked;
+            document.getElementById('eveningTotal').textContent = eveningTotal;
+            document.getElementById('eveningPercent').textContent = eveningPercent + '%';
+
+            // Overall progress
+            const totalTasks = middayTotal + eveningTotal;
+            const totalChecked = middayChecked + eveningChecked;
+            const overallPercent = Math.round((totalChecked / totalTasks) * 100);
+
+            document.getElementById('checkedCount').textContent = totalChecked;
+            document.getElementById('totalCount').textContent = totalTasks;
+            document.getElementById('percentComplete').textContent = overallPercent + '%';
+            document.getElementById('progressBar').style.width = overallPercent + '%';
+
+            // Show completion message if all checked
+            const completionMsg = document.getElementById('completionMessage');
+            if (totalChecked === totalTasks && totalTasks > 0) {
+                completionMsg.classList.add('show');
+            } else {
+                completionMsg.classList.remove('show');
+            }
+        }
+
+        // Reset checklist
+        function resetChecklist() {
+            if (confirm('Are you sure you want to reset all checkboxes and notes?')) {
+                const checkboxes = document.querySelectorAll('.checkbox-item');
+                checkboxes.forEach(item => {
+                    const checkbox = item.querySelector('input[type="checkbox"]');
+                    checkbox.checked = false;
+                    item.classList.remove('checked');
+                });
+                document.getElementById('middayNotes').value = '';
+                document.getElementById('eveningNotes').value = '';
+                updateProgress();
+            }
+        }
+
+        // Send report
+        function sendReport() {
+            const middayCheckboxes = Array.from(getMiddayCheckboxes());
+            const eveningCheckboxes = Array.from(getEveningCheckboxes());
+            const middayNotes = document.getElementById('middayNotes').value;
+            const eveningNotes = document.getElementById('eveningNotes').value;
+            const timestamp = new Date().toLocaleString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit'
+            });
+
+            let report = `LEAD BUTLER DAILY CHECKLIST REPORT\n`;
+            report += `Completed: ${timestamp}\n`;
+            report += `Shift: 12:00 PM - 8:30 PM\n`;
+            report += `\n${'='.repeat(60)}\n\n`;
+
+            // Midday Check Section
+            report += `MIDDAY CHECK (1:30 PM - 2:00 PM)\n`;
+            report += `${'='.repeat(60)}\n\n`;
+
+            const middayRound = document.querySelectorAll('.check-round')[0];
+            const middaySections = middayRound.querySelectorAll('.section');
+            
+            middaySections.forEach((section) => {
+                const sectionTitle = section.querySelector('.section-header span:nth-child(2)').textContent;
+                report += `${sectionTitle}\n`;
+                report += `-`.repeat(sectionTitle.length) + '\n';
+                
+                const items = section.querySelectorAll('.checkbox-item');
+                items.forEach((item) => {
+                    const label = item.querySelector('.checkbox-label').textContent;
+                    const checked = item.querySelector('input[type="checkbox"]').checked;
+                    const status = checked ? '✓' : '✗';
+                    report += `${status} ${label}\n`;
+                });
+                report += '\n';
+            });
+
+            if (middayNotes.trim()) {
+                report += `Midday Notes:\n${middayNotes}\n\n`;
+            }
+
+            report += `\n${'='.repeat(60)}\n\n`;
+
+            // Evening Check Section
+            report += `EVENING CHECK (7:30 PM - 8:30 PM)\n`;
+            report += `${'='.repeat(60)}\n\n`;
+
+            const eveningRound = document.querySelectorAll('.check-round')[1];
+            const eveningSections = eveningRound.querySelectorAll('.section');
+            
+            eveningSections.forEach((section) => {
+                const sectionTitle = section.querySelector('.section-header span:nth-child(2)').textContent;
+                report += `${sectionTitle}\n`;
+                report += `-`.repeat(sectionTitle.length) + '\n';
+                
+                const items = section.querySelectorAll('.checkbox-item');
+                items.forEach((item) => {
+                    const label = item.querySelector('.checkbox-label').textContent;
+                    const checked = item.querySelector('input[type="checkbox"]').checked;
+                    const status = checked ? '✓' : '✗';
+                    report += `${status} ${label}\n`;
+                });
+                report += '\n';
+            });
+
+            if (eveningNotes.trim()) {
+                report += `Evening Notes / Outstanding Items for PM Butler:\n${eveningNotes}\n`;
+            }
+
+            // Create mailto link
+            const subject = encodeURIComponent(`Lead Butler Report - ${timestamp}`);
+            const body = encodeURIComponent(report);
+            const mailtoLink = `mailto:?subject=${subject}&body=${body}`;
+
+            // Open mail client
+            window.location.href = mailtoLink;
+
+            // Also offer to copy to clipboard
+            setTimeout(() => {
+                if (confirm('Email client opened. Would you also like to copy the report to your clipboard?')) {
+                    navigator.clipboard.writeText(report).then(() => {
+                        alert('Report copied to clipboard!');
+                    }).catch(() => {
+                        alert('Could not copy to clipboard. Please select and copy manually.');
+                    });
+                }
+            }, 500);
+        }
+
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+</html>
